@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Kategori -->
+    <record id="view_equipment_category_tree" model="ir.ui.view">
+        <field name="name">equipment.category.tree</field>
+        <field name="model">equipment.category</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="description"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_equipment_category_form" model="ir.ui.view">
+        <field name="name">equipment.category.form</field>
+        <field name="model">equipment.category</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_equipment_category" model="ir.actions.act_window">
+        <field name="name">Kategori Peralatan</field>
+        <field name="res_model">equipment.category</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Peralatan -->
+    <record id="view_equipment_equipment_tree" model="ir.ui.view">
+        <field name="name">equipment.equipment.tree</field>
+        <field name="model">equipment.equipment</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="stock_total"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_equipment_equipment_form" model="ir.ui.view">
+        <field name="name">equipment.equipment.form</field>
+        <field name="model">equipment.equipment</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="category_id"/>
+                        <field name="stock_total"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_equipment_equipment" model="ir.actions.act_window">
+        <field name="name">Peralatan</field>
+        <field name="res_model">equipment.equipment</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_equipment_root" name="Equipment Loan"/>
+    <menuitem id="menu_equipment_category" name="Kategori"
+              parent="menu_equipment_root" action="action_equipment_category"/>
+    <menuitem id="menu_equipment_equipment" name="Peralatan"
+              parent="menu_equipment_root" action="action_equipment_equipment"/>
+
+</odoo>
